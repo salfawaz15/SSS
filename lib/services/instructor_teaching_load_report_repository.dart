@@ -10,22 +10,12 @@ class InstructorTeachingLoadReportRepository {
   static final _col = FirebaseFirestore.instance.collection('instructorTeachingLoadReports');
   static const _metaDocId = '_meta';
 
-  /// رفع جديد = استبدال كامل لكل المستندات (batched writes، حد 500 كتابة لكل
-  /// batch من Firestore) - نفس فكرة [CourseScheduleRepository.saveSchedule]
-  /// لكن مستند مستقل لكل عضو بدل مستند واحد للشطر كله (لأن حجم هذا التقرير
-  /// الإجمالي لكل الكلية قد يتجاوز حد 1 ميجابايت لمستند Firestore واحد).
+  /// رفع جديد = إضافة/تحديث فقط بلا حذف لأي مستند موجود (سليمان 2026-10-05):
+  /// عضو جديد يُضاف، وعضو موجود (نفس رقم المنسوب + الفصل = نفس [docKey])
+  /// يُستبدل مستنده هو فقط، وبقية الأعضاء لا تُمَس - لأن أعضاء من كليات أخرى
+  /// (مثل طارق حلمي) يُرفَع جدولهم بملف مستقل عن ملف الكلية. مستند لكل (عضو +
+  /// فصل) لأن حجم التقرير الإجمالي لكل الكلية قد يتجاوز حد 1 ميجابايت.
   static Future<void> saveAll(List<InstructorTeachingLoadReport> reports) async {
-    // تفريغ المجموعة بالكامل أولًا - رفع جديد يمثّل نسخة كاملة بديلة، لا دمجًا
-    // تراكميًا (قد يبقى عضو محذوف من الملف الجديد بمستند قديم يتيم بدون هذا).
-    final existing = await _col.get();
-    for (var i = 0; i < existing.docs.length; i += 450) {
-      final batch = FirebaseFirestore.instance.batch();
-      for (final doc in existing.docs.skip(i).take(450)) {
-        batch.delete(doc.reference);
-      }
-      await batch.commit();
-    }
-
     for (var i = 0; i < reports.length; i += 450) {
       final batch = FirebaseFirestore.instance.batch();
       for (final r in reports.skip(i).take(450)) {
@@ -34,9 +24,11 @@ class InstructorTeachingLoadReportRepository {
       await batch.commit();
     }
 
+    // العدد الفعلي بعد الدمج (لا عدد هذه الرفعة وحدها).
+    final all = await _col.get();
     await _col.doc(_metaDocId).set({
       'uploadedAt': FieldValue.serverTimestamp(),
-      'reportsCount': reports.length,
+      'reportsCount': all.docs.where((d) => d.id != _metaDocId).length,
     });
   }
 
