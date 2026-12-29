@@ -14,6 +14,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: master
+          # مثبَّت عمدًا (2026-12-29): أحدث master أزال dart.library.js فتعطّل فك
+          # ضغط xlsx بالموقع (archive 3.x). لا يُرفع قبل ترقية archive/excel.
+          flutter-version: 9dfb14d6af08a39a483f0b32ac0d578efadfbf80
 
       - name: Write secrets.dart
         env:
@@ -47,7 +50,13 @@ jobs:
           JSONEOF
 
       - run: flutter pub get
-      - run: flutter build web --release
+      - run: flutter build web --release --pwa-strategy=none
+
+      - name: Check xlsx support is compiled in
+        run: |
+          if grep -q "requires html or io" build/web/main.dart.js; then
+            echo "::error::archive web stubs compiled in - xlsx uploads would fail"; exit 1
+          fi
 
       - name: Deploy to Firebase Hosting preview channel (لا يمس الموقع الفعلي)
         run: npx firebase-tools hosting:channel:deploy preview-instructor-load-report --expires 7d --token "$FIREBASE_TOKEN"

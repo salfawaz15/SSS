@@ -19,6 +19,9 @@ jobs:
       - uses: subosito/flutter-action@v2
         with:
           channel: master
+          # مثبَّت عمدًا (2026-12-29): أحدث master أزال dart.library.js فتعطّل فك
+          # ضغط xlsx بالموقع (archive 3.x). لا يُرفع قبل ترقية archive/excel.
+          flutter-version: 9dfb14d6af08a39a483f0b32ac0d578efadfbf80
 
       - name: Write secrets.dart
         env:
