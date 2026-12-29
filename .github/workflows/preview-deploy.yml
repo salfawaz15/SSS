@@ -47,7 +47,7 @@ jobs:
           JSONEOF
 
       - run: flutter pub get
-      - run: flutter build web --release --pwa-strategy=none
+      - run: flutter build web --release
 
       - name: Deploy to Firebase Hosting preview channel (لا يمس الموقع الفعلي)
         run: npx firebase-tools hosting:channel:deploy preview-instructor-load-report --expires 7d --token "$FIREBASE_TOKEN"

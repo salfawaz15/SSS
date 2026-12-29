@@ -51,7 +51,7 @@ jobs:
           JSONEOF
 
       - run: flutter pub get
-      - run: flutter build web --release --pwa-strategy=none
+      - run: flutter build web --release
 
       - name: Deploy to Firebase Hosting
         run: npx firebase-tools deploy --only hosting --token "$FIREBASE_TOKEN"
