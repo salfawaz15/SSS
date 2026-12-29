@@ -53,7 +53,7 @@ class PdfBrandKit {
                   ),
                   pw.SizedBox(width: 10),
                   pw.Text(
-                    'وحدة الإرشاد الأكاديمي والخريجين',
+                    'وحدة الإرشاد الأكاديمي والدعم الطلابي',
                     style: pw.TextStyle(fontSize: 10, color: PdfColors.white),
                   ),
                 ],
@@ -94,7 +94,7 @@ class PdfBrandKit {
   }
 
   /// تذييل موحّد: خط فاصل رفيع + "صفحة X من Y - وحدة الإرشاد الأكاديمي
-  /// والخريجين" بحيث يظهر مصدر الملف حتى لو انفصلت الصفحة عن بقية التقرير.
+  /// والدعم الطلابي" بحيث يظهر مصدر الملف حتى لو انفصلت الصفحة عن بقية التقرير.
   static pw.Widget footer(pw.Context context) {
     return pw.Column(
       children: [
@@ -105,7 +105,7 @@ class PdfBrandKit {
         // كامل صريح للصفحة (سليمان صراحةً 2026-08-30).
         pw.Align(alignment: pw.Alignment.centerLeft, child: watermark()),
         pw.Text(
-          'صفحة ${context.pageNumber} من ${context.pagesCount}  -  وحدة الإرشاد الأكاديمي والخريجين',
+          'صفحة ${context.pageNumber} من ${context.pagesCount}  -  وحدة الإرشاد الأكاديمي والدعم الطلابي',
           style: pw.TextStyle(fontSize: 8, color: grayText),
           textAlign: pw.TextAlign.center,
         ),

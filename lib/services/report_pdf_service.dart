@@ -991,7 +991,7 @@ class ReportPdfService {
           pw.SizedBox(height: 10),
           pw.Center(
             child: pw.Text(
-              'وحدة الإرشاد الأكاديمي والخريجين',
+              'وحدة الإرشاد الأكاديمي والدعم الطلابي',
               style: pw.TextStyle(fontSize: 11, fontWeight: pw.FontWeight.bold, color: _greenDark),
             ),
           ),

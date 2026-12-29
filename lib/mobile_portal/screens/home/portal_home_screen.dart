@@ -35,7 +35,7 @@ class _PortalHomeScreenState extends State<PortalHomeScreen> {
         leadingWidth: kPortalAppBarLeadingWidth,
         leading: const PortalAppBarLogo(),
         title: const Text(
-          'وحدة الإرشاد الأكاديمي والخريجين',
+          'وحدة الإرشاد الأكاديمي والدعم الطلابي',
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
           style: TextStyle(fontSize: 16),

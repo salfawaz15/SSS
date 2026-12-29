@@ -90,7 +90,7 @@ class _PortalLoginScreenState extends State<PortalLoginScreen> {
                 Text('بوابة الإرشاد', textAlign: TextAlign.center, style: AppTextStyles.h1()),
                 const SizedBox(height: AppSpacing.xs),
                 Text(
-                  'وحدة الإرشاد الأكاديمي والخريجين',
+                  'وحدة الإرشاد الأكاديمي والدعم الطلابي',
                   textAlign: TextAlign.center,
                   style: AppTextStyles.caption(color: Colors.black54),
                 ),

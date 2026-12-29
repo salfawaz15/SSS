@@ -60,7 +60,7 @@ class UnitGuidePdfService {
       logo: logo,
       title: 'الدليل الإرشادي لطلاب وطالبات كلية إدارة الأعمال',
       subtitle: 'نموذج الحذف والإضافة الإلكتروني',
-      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والخريجين',
+      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والدعم الطلابي',
     ));
 
     final sections = <pw.Widget>[
@@ -68,7 +68,7 @@ class UnitGuidePdfService {
       pw.SizedBox(height: 14),
       _paragraph(
         'يشرح هذا الدليل آلية تقديم طلب الحذف والإضافة عبر النموذج الإلكتروني '
-        'المعتمد من وحدة الإرشاد الأكاديمي والخريجين، بديلاً عن التوجه الشخصي '
+        'المعتمد من وحدة الإرشاد الأكاديمي والدعم الطلابي، بديلاً عن التوجه الشخصي '
         'وتعبئة النماذج الورقية. اقرأ الخطوات التالية بعناية قبل تقديم طلبك '
         'لضمان إنجازه بأقل جهد ودون أي تأخير.',
       ),
@@ -197,8 +197,8 @@ class UnitGuidePdfService {
     doc.addPage(_coverPage(
       logo: logo,
       title: 'دليل استخدام البوابة لمنسّقي الأقسام',
-      subtitle: 'وحدة الإرشاد الأكاديمي والخريجين',
-      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والخريجين',
+      subtitle: 'وحدة الإرشاد الأكاديمي والدعم الطلابي',
+      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والدعم الطلابي',
     ));
 
     final sections = <pw.Widget>[
@@ -302,7 +302,7 @@ class UnitGuidePdfService {
                       pw.Text('نموذج طلب دعم نفسي واجتماعي',
                           style: pw.TextStyle(fontSize: 15, fontWeight: pw.FontWeight.bold, color: _greenDark)),
                       pw.SizedBox(height: 2),
-                      pw.Text('وحدة الإرشاد الأكاديمي والخريجين — كلية إدارة الأعمال',
+                      pw.Text('وحدة الإرشاد الأكاديمي والدعم الطلابي — كلية إدارة الأعمال',
                           style: pw.TextStyle(fontSize: 9, color: _grayText)),
                     ],
                   ),
@@ -521,7 +521,7 @@ class UnitGuidePdfService {
             pw.SizedBox(height: 3),
             pw.Center(
               child: pw.Text(
-                'وحدة الإرشاد الأكاديمي والخريجين — كلية إدارة الأعمال',
+                'وحدة الإرشاد الأكاديمي والدعم الطلابي — كلية إدارة الأعمال',
                 style: pw.TextStyle(fontSize: 9.5, color: _grayText),
               ),
             ),
@@ -694,7 +694,7 @@ class UnitGuidePdfService {
                       pw.Text('نموذج الحذف والإضافة الورقي',
                           style: pw.TextStyle(fontSize: 14, fontWeight: pw.FontWeight.bold, color: _greenDark)),
                       pw.SizedBox(height: 1),
-                      pw.Text('وحدة الإرشاد الأكاديمي والخريجين — كلية إدارة الأعمال',
+                      pw.Text('وحدة الإرشاد الأكاديمي والدعم الطلابي — كلية إدارة الأعمال',
                           style: pw.TextStyle(fontSize: 8.5, color: _grayText)),
                     ],
                   ),
@@ -1003,7 +1003,7 @@ class UnitGuidePdfService {
       logo: logo,
       title: 'دليل استخدام المنظومة الداخلية للمرشد الأكاديمي',
       subtitle: 'الخصائص الإلكترونية التي تساعد المرشد الأكاديمي',
-      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والخريجين',
+      footer: 'إعداد: سليمان الفواز\nنائب رئيس وحدة الإرشاد الأكاديمي والدعم الطلابي',
     ));
 
     final sections = <pw.Widget>[
@@ -1124,7 +1124,7 @@ class UnitGuidePdfService {
             ),
             pw.SizedBox(height: 14),
             pw.Text(
-              'وحدة الإرشاد الأكاديمي والخريجين',
+              'وحدة الإرشاد الأكاديمي والدعم الطلابي',
               style: pw.TextStyle(fontSize: 12, color: PdfColors.white),
             ),
             pw.SizedBox(height: 4),
@@ -1181,7 +1181,7 @@ class UnitGuidePdfService {
           border: pw.Border(bottom: pw.BorderSide(color: _gold, width: 1.4)),
         ),
         child: pw.Text(
-          'وحدة الإرشاد الأكاديمي والخريجين — كلية إدارة الأعمال',
+          'وحدة الإرشاد الأكاديمي والدعم الطلابي — كلية إدارة الأعمال',
           style: pw.TextStyle(fontSize: 9, color: _grayText),
         ),
       ),
@@ -1208,7 +1208,7 @@ class UnitGuidePdfService {
           ),
           pw.SizedBox(height: 10),
           pw.Text(
-            'مع تحيات وحدة الإرشاد الأكاديمي والخريجين',
+            'مع تحيات وحدة الإرشاد الأكاديمي والدعم الطلابي',
             textAlign: pw.TextAlign.center,
             style: pw.TextStyle(fontSize: 11, color: _gold),
           ),

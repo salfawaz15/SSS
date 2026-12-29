@@ -494,7 +494,7 @@ class BrandPanel extends StatelessWidget {
                 ),
                 SizedBox(height: compact ? 12 : 24),
                 Text(
-                  'وحدة الإرشاد الأكاديمي\nوالخريجين',
+                  'وحدة الإرشاد الأكاديمي\nوالدعم الطلابي',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     color: Colors.white,

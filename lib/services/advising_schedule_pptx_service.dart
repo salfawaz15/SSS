@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import '../data/current_academic_term.dart';
+
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
@@ -92,7 +94,7 @@ class AdvisingSchedulePptxService {
   /// "لا توجد فترة إرشادية..." إن [showEmptyDepartments] = true).
   static Future<Uint8List> buildZip({
     required Map<(String, String), List<AdvisingScheduleSlot>> byDeptShatr,
-    String term = 'الفصل الدراسي الأول 1448هـ',
+    String term = CurrentAcademicTerm.full,
     bool showEmptyDepartments = false,
   }) async {
     final logoPng = await _logoPng();
@@ -252,8 +254,8 @@ class AdvisingSchedulePptxService {
       '<cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
       'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
       '<dc:title>${_esc(title)}</dc:title>'
-      '<dc:creator>وحدة الإرشاد الأكاديمي والخريجين</dc:creator>'
-      '<cp:lastModifiedBy>وحدة الإرشاد الأكاديمي والخريجين</cp:lastModifiedBy>'
+      '<dc:creator>وحدة الإرشاد الأكاديمي والدعم الطلابي</dc:creator>'
+      '<cp:lastModifiedBy>وحدة الإرشاد الأكاديمي والدعم الطلابي</cp:lastModifiedBy>'
       '</cp:coreProperties>';
 
   static String _appPropsXml(int n) =>

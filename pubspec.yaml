@@ -1,8 +1,8 @@
 name: sulaiman
-description: "تطبيق وحدة الإرشاد الأكاديمي والخريجين - استيراد وتوزيع طلبات الطلاب"
+description: "تطبيق وحدة الإرشاد الأكاديمي والدعم الطلابي - استيراد وتوزيع طلبات الطلاب"
 publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 
-version: 1.0.42+46
+version: 1.0.43+47
 
 environment:
   sdk: ^3.14.0-10.0.dev

@@ -119,7 +119,7 @@ class _CoordinatorEmailScreenState extends State<CoordinatorEmailScreen> {
   static const _defaultBody =
       'السلام عليكم ورحمة الله وبركاته\n'
       'مرفق لكم حالات الحذف والإضافة لتعميمها على المرشدين الأكاديميين\n'
-      'وحدة الإرشاد الأكاديمي والخريجين';
+      'وحدة الإرشاد الأكاديمي والدعم الطلابي';
 
   /// يرسل فقط الحالات (الطلاب) التي لم يُنجز المرشد بعض إجراءاتها - على
   /// مستوى الإجراء المنفرد لا التذكرة كاملة، نفس منطق الموقع بالضبط
@@ -141,7 +141,7 @@ class _CoordinatorEmailScreenState extends State<CoordinatorEmailScreen> {
       bodyText:
           'السلام عليكم ورحمة الله وبركاته\n'
           'مرفق لكم ملف مضغوط بداخله ملف مستقل لكل مرشد أكاديمي بالقسم، لتوزيعها عليهم لمباشرتها\n'
-          'وحدة الإرشاد الأكاديمي والخريجين',
+          'وحدة الإرشاد الأكاديمي والدعم الطلابي',
       attachmentFilename: '${department}_${shatrLabel}_حالات_جديدة.zip',
     );
   }
@@ -159,7 +159,7 @@ class _CoordinatorEmailScreenState extends State<CoordinatorEmailScreen> {
       bodyText:
           'السلام عليكم ورحمة الله وبركاته\n'
           'مرفق لكم الحالات التي تم معالجتها من قبل المرشدين الأكاديميين\n'
-          'وحدة الإرشاد الأكاديمي والخريجين',
+          'وحدة الإرشاد الأكاديمي والدعم الطلابي',
       attachmentFilename: '${department}_${shatrLabel}_حالات_معالَجة.xlsx',
     );
   }

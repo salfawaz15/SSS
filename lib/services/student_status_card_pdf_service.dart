@@ -164,7 +164,7 @@ class StudentStatusCardPdfService {
             ),
             pw.Spacer(),
             pw.Divider(color: _line),
-            pw.Text('صادرة عن وحدة الإرشاد الأكاديمي والخريجين - جامعة الطائف', style: pw.TextStyle(fontSize: 7.5, color: _inkSoft)),
+            pw.Text('صادرة عن وحدة الإرشاد الأكاديمي والدعم الطلابي - جامعة الطائف', style: pw.TextStyle(fontSize: 7.5, color: _inkSoft)),
           ],
         ),
       ),

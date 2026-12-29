@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../data/current_academic_term.dart';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -37,7 +39,7 @@ class InstructorSchedulePdfService {
     required String instructorName,
     required String department,
     required List<CourseSectionRecord> records,
-    String term = 'الفصل الدراسي الأول 1448هـ',
+    String term = CurrentAcademicTerm.full,
     String? officeNumber,
   }) async {
     final (regularBytes, boldBytes) = await _loadFontBytes();

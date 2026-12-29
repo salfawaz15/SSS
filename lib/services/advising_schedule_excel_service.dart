@@ -54,9 +54,14 @@ class AdvisingScheduleExcelService {
   static final _green = xls.ExcelColor.fromHexString('FF154B36');
   static final _greenDark = xls.ExcelColor.fromHexString('FF0D3324');
 
-  /// اسم نطاق معرَّف صالح لكل (قسم، شطر) - أرقام بدل نص عربي لتفادي أي قيود
-  /// على أسماء النطاقات المعرَّفة في بعض إصدارات إكسل.
-  static String _rangeNameFor(int deptIndex, int shatrIndex) => 'قائمة_${deptIndex}_$shatrIndex';
+  /// اسم نطاق معرَّف لكل (قسم، شطر) مبني من النص نفسه بعد استبدال المسافات
+  /// بـ"_" (مثال: قائمة_قسم_الإدارة_شطر_الطلاب) - تحسبه القائمة المنسدلة
+  /// بـSUBSTITUTE مباشرة. (2026-12-12) كان سابقًا رقميًا (قائمة_0_0) ويُحسب
+  /// بـMATCH على ثابت مصفوفة {"..."}، وإكسل سطح المكتب يرفض ثوابت المصفوفات
+  /// داخل التحقق من صحة البيانات فيرفض فتح الملف كليًا (أو "يصلحه" بحذف كل
+  /// القوائم المنسدلة) - تحقَّقتُ بفتح فعلي عبر Excel.
+  static String _rangeNameFor(String department, String shatr) =>
+      'قائمة_${department.replaceAll(' ', '_')}_${shatr.replaceAll(' ', '_')}';
 
   /// [membersByDeptShatr] كل الأعضاء مُصنَّفين حسب (القسم، الشطر) ← (اسم ←
   /// رقم مكتب معروف حاليًا، فارغ إن لم يُعرف بعد).
@@ -86,7 +91,7 @@ class AdvisingScheduleExcelService {
       final cell = sheet.cell(xls.CellIndex.indexByColumnRow(columnIndex: c, rowIndex: 0));
       cell.cellStyle = bannerStyle;
       if (c == 0) {
-        cell.value = xls.TextCellValue('وحدة الإرشاد الأكاديمي والخريجين - نموذج توزيع فترات الإرشاد');
+        cell.value = xls.TextCellValue('وحدة الإرشاد الأكاديمي والدعم الطلابي - نموذج توزيع فترات الإرشاد');
       }
     }
     sheet.setRowHeight(0, 26);
@@ -144,10 +149,11 @@ class AdvisingScheduleExcelService {
           namesRow++;
         }
         final endRow = namesRow; // آخر صف مُستخدَم (1-فهرسة) لهذه الكتلة
-        // نطاق بخلية واحدة فارغة إذا لا يوجد أعضاء بعد - يمنع مرجعًا فارغًا غير صالح
-        final rangeStart = names.isEmpty ? startRow : startRow;
-        final rangeEnd = names.isEmpty ? startRow : endRow;
-        definedNames[_rangeNameFor(di, si)] = "'$_namesSheetName'!\$A\$$rangeStart:\$A\$$rangeEnd";
+        // لا أعضاء بعد: خلية فارغة دائمًا (Z1) - بدل الإشارة لأول اسم بالكتلة
+        // التالية خطأً (كانت تُظهر عضوًا من قسم/شطر آخر بالقائمة).
+        definedNames[_rangeNameFor(departmentOptions[di], shatrOptions[si])] = names.isEmpty
+            ? "'$_namesSheetName'!\$Z\$1:\$Z\$1"
+            : "'$_namesSheetName'!\$A\$$startRow:\$A\$$endRow";
       }
     }
 
@@ -156,23 +162,27 @@ class AdvisingScheduleExcelService {
     for (var i = 0; i < maxRows; i++) {
       final rowIndex = i + 3;
       sheet.cell(xls.CellIndex.indexByColumnRow(columnIndex: 0, rowIndex: rowIndex)).value = xls.IntCellValue(i + 1);
+      // &"" يجعل النتيجة نصًا دائمًا: بدونها يُرجع VLOOKUP صفرًا لعضو بلا رقم
+      // مكتب، فيظهر "0" بالنموذج، ويقرأ القارئ نص الصيغة نفسها بدل القيمة
+      // (مكتبة excel تقرأ خلايا الصيغ الرقمية كنص الصيغة) - تحقَّق 2026-12-12.
       sheet
           .cell(xls.CellIndex.indexByColumnRow(columnIndex: 2, rowIndex: rowIndex))
-          .setFormula('IFERROR(VLOOKUP(B${rowIndex + 1},\'$_namesSheetName\'!A:B,2,FALSE),"")');
+          .setFormula('IFERROR(VLOOKUP(B${rowIndex + 1},\'$_namesSheetName\'!A:B,2,FALSE)&"","")');
     }
 
     final bytesNoProtection = excel.encode()!;
 
     // صيغة القائمة المنسدلة لاسم المرشد: تبني اسم النطاق المعرَّف من قيمتي
-    // الشطر/القسم المختارتين أعلى النموذج (B2, D2) عبر INDIRECT.
-    final nameListFormula = 'INDIRECT("قائمة_"&(MATCH(\$D\$2,{"${departmentOptions.join('","')}"},0)-1)'
-        '&"_"&(MATCH(\$B\$2,{"${shatrOptions.join('","')}"},0)-1))';
+    // الشطر/القسم المختارتين أعلى النموذج (B2, D2) عبر INDIRECT - بلا ثوابت
+    // مصفوفات (انظر _rangeNameFor).
+    const nameListFormula = 'INDIRECT("قائمة_"&SUBSTITUTE(\$D\$2," ","_")&"_"&SUBSTITUTE(\$B\$2," ","_"))';
 
     final dropdowns = <DropdownColumn>[
       DropdownColumn(columnIndex: 1, options: shatrOptions, sqrefOverride: 'B2:B2'),
       DropdownColumn(columnIndex: 3, options: departmentOptions, sqrefOverride: 'D2:D2'),
       DropdownColumn(columnIndex: 1, strict: false, rangeFormula: nameListFormula),
-      for (var c = 3; c <= 5; c++) DropdownColumn(columnIndex: c, options: periodOptions, strict: false),
+      // الفترة الثالثة مستبعدة من القائمة (غير مستخدَمة: "هي فترتان وليست ثلاث"، سليمان) - تبقى بـperiodOptions للترتيب فقط.
+      for (var c = 3; c <= 5; c++) DropdownColumn(columnIndex: c, options: periodOptions.take(2).toList(), strict: false),
     ];
 
     final protected = ExcelProtectionService.protect(

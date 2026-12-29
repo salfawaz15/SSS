@@ -84,7 +84,7 @@ class TeachingQuotaPdfService {
                     pw.SizedBox(width: 10),
                     pw.Expanded(
                       flex: 4,
-                      child: pw.Text('وحدة الإرشاد الأكاديمي والخريجين',
+                      child: pw.Text('وحدة الإرشاد الأكاديمي والدعم الطلابي',
                           textAlign: pw.TextAlign.right,
                           maxLines: 2,
                           style: pw.TextStyle(color: PdfColors.white, fontWeight: pw.FontWeight.bold, fontSize: 11)),

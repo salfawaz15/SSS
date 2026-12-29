@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:google_fonts/google_fonts.dart';
 
-/// ألوان الهوية البصرية لوحدة الإرشاد الأكاديمي والخريجين - جامعة الطائف
+/// ألوان الهوية البصرية لوحدة الإرشاد الأكاديمي والدعم الطلابي - جامعة الطائف
 class AppColors {
   static const green = Color(0xFF154B36);
   static const greenDark = Color(0xFF0D3324);

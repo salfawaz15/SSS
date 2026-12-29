@@ -378,7 +378,7 @@ class _AdminWorkspaceScreenState extends State<AdminWorkspaceScreen> {
         bodyText:
             'السلام عليكم ورحمة الله وبركاته\n'
             'مرفق لكم الحالات التي تم معالجتها من قبل المرشدين الأكاديميين\n'
-            'وحدة الإرشاد الأكاديمي والخريجين',
+            'وحدة الإرشاد الأكاديمي والدعم الطلابي',
         xlsxBytes: bytes,
         attachmentFilename: '${department}_${shatrLabel}_حالات_معالَجة.xlsx',
       );
@@ -454,7 +454,7 @@ class _AdminWorkspaceScreenState extends State<AdminWorkspaceScreen> {
         bodyText:
             'السلام عليكم ورحمة الله وبركاته\n'
             'مرفق لكم حالات المرشدين لإرسالها إلى المرشدين الأكاديميين لمباشرتها\n'
-            'وحدة الإرشاد الأكاديمي والخريجين',
+            'وحدة الإرشاد الأكاديمي والدعم الطلابي',
         xlsxBytes: bytes,
         attachmentFilename: '${department}_${shatrLabel}_حالات_جديدة.xlsx',
       );

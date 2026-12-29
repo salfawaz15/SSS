@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:printing/printing.dart';
 
 import '../data/course_catalog.dart';
+import '../data/current_academic_term.dart';
 import '../data/faculty_sort_order.dart';
 import '../data/teaching_load_regulation.dart';
 import '../services/teaching_quota_pdf_service.dart';
@@ -1377,7 +1378,7 @@ class _CourseScheduleAdminScreenState extends State<CourseScheduleAdminScreen>
                         spacing: 12,
                         runSpacing: 10,
                         children: [
-                          _infoChip('الفصل الدراسي', semesterLabel?.isNotEmpty == true ? semesterLabel! : 'الأول 1448هـ',
+                          _infoChip('الفصل الدراسي', semesterLabel?.isNotEmpty == true ? semesterLabel! : CurrentAcademicTerm.short,
                               icon: Icons.calendar_month_outlined),
                           _infoChip('القسم', department.replaceFirst('قسم ', ''), icon: Icons.apartment_outlined),
                           _infoChip('عضو هيئة التدريس', name, icon: Icons.person_outline),

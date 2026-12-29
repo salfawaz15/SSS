@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import '../data/current_academic_term.dart';
+
 import 'package:flutter/services.dart' show rootBundle;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
@@ -73,7 +75,7 @@ class CourseTablePdfService {
     required List<CourseTablePdfRow> rows,
     required bool showShatrColumn,
     required String title,
-    String term = 'الفصل الدراسي الأول 1448هـ',
+    String term = CurrentAcademicTerm.full,
   }) async {
     final (regularBytes, boldBytes) = await _loadFontBytes();
     final regularFont = pw.Font.ttf(regularBytes.buffer.asByteData());

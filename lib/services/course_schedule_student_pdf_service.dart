@@ -127,7 +127,7 @@ class CourseScheduleStudentPdfService {
                 children: [
                   pw.Image(logo, height: 28, fit: pw.BoxFit.contain),
                   pw.SizedBox(width: 10),
-                  pw.Text('وحدة الإرشاد الأكاديمي والخريجين', style: pw.TextStyle(fontSize: 10, color: PdfColors.white)),
+                  pw.Text('وحدة الإرشاد الأكاديمي والدعم الطلابي', style: pw.TextStyle(fontSize: 10, color: PdfColors.white)),
                 ],
               ),
               pw.Column(
